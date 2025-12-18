@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الإبلاغ عن المشاكل</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white w-full max-w-2xl rounded-xl shadow-xl overflow-hidden fade-in">
+        
+        <div class="bg-indigo-600 p-6 text-white">
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-bug"></i>
+                <span>الإبلاغ عن مشكلة</span>
+            </h1>
+            <p class="text-indigo-100 text-sm mt-2 opacity-90">هل واجهت خطأ تقني أو لديك اقتراح؟ ساعدنا في تحسين النظام.</p>
+        </div>
+
+        <form id="reportForm" class="p-6 space-y-6">
+            
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-2">الاسم</label>
+                <input type="text" name="reporter" required placeholder="مثال: محمد أحمد" 
+                       class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition placeholder:text-slate-400">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">نوع المشكلة</label>
+                    <select name="category" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                        <option value="Bug">🐛 خطأ برمجي (Bug)</option>
+                        <option value="UI">🎨 واجهة المستخدم / تصميم</option>
+                        <option value="Feature">🚀 اقتراح ميزة جديدة</option>
+                        <option value="Access">🔑 مشاكل الدخول / صلاحيات</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">القسم / النظام</label>
+                    <select name="module" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                        <option value="Certificates">📜 شهادات</option>
+                        <option value="Inspection">🔍 تقارير فحص</option>
+                        <option value="Dashboard">📊 لوحة التحكم</option>
+                        <option value="Other">🔹 أخرى</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-3">درجة الأهمية</label>
+                <div class="flex gap-4">
+                    <label class="cursor-pointer flex items-center gap-2">
+                        <input type="radio" name="severity" value="Low" class="accent-green-500 w-4 h-4" checked>
+                        <span class="text-sm font-medium text-slate-700 bg-green-50 text-green-700 px-3 py-1 rounded-full border border-green-200">منخفضة</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2">
+                        <input type="radio" name="severity" value="Medium" class="accent-yellow-500 w-4 h-4">
+                        <span class="text-sm font-medium text-slate-700 bg-yellow-50 text-yellow-700 px-3 py-1 rounded-full border border-yellow-200">متوسطة</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2">
+                        <input type="radio" name="severity" value="Critical" class="accent-red-500 w-4 h-4">
+                        <span class="text-sm font-medium text-slate-700 bg-red-50 text-red-700 px-3 py-1 rounded-full border border-red-200">حرجة جداً</span>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-2">عنوان المشكلة</label>
+                <input type="text" name="subject" required placeholder="ملخص سريع للمشكلة..." 
+                       class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none placeholder:text-slate-400">
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-2">التفاصيل</label>
+                <textarea name="description" rows="4" required placeholder="1. ماذا فعلت؟&#10;2. ماذا حدث؟&#10;3. ماذا كنت تتوقع أن يحدث؟" 
+                          class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none placeholder:text-slate-400"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-700 mb-2">
+                    صورة أو مرفق <span class="text-red-500">*</span>
+                </label>
+                <div id="dropZone" class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center hover:bg-slate-50 transition relative group">
+                    <input type="file" id="fileInput" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                    <div class="space-y-2">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-400 group-hover:text-indigo-500 transition"></i>
+                        <p class="text-sm text-slate-500 font-medium" id="fileName">اضغط هنا أو اسحب الصورة (مطلوب)</p>
+                    </div>
+                </div>
+                <p id="fileError" class="text-red-500 text-sm mt-1 hidden">⚠️ يرجى إرفاق ملف قبل الإرسال</p>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg transition shadow-lg flex justify-center items-center gap-2">
+                <span>إرسال التقرير</span>
+                <i class="fa-solid fa-paper-plane text-sm"></i>
+            </button>
+            
+        </form>
+
+        <div id="successMessage" class="hidden p-10 text-center">
+            <div class="text-green-500 text-6xl mb-4 animate-bounce"><i class="fa-regular fa-circle-check"></i></div>
+            <h2 class="text-2xl font-bold text-slate-800">تم الإرسال بنجاح!</h2>
+            <p class="text-slate-600 mt-2">شكراً لك، تم استلام تقريرك وسيتم مراجعته.</p>
+            <button onclick="location.reload()" class="mt-8 text-indigo-600 hover:text-indigo-800 font-bold underline decoration-2 underline-offset-4">إرسال تقرير آخر</button>
+        </div>
+
+    </div>
+
+    <script>
+        // TODO: PASTE YOUR GOOGLE SCRIPT WEB APP URL HERE
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwPiC7Hx64MUntaQ6lxdwluynFtbSCI0m7k23Hr4Hu8us0yKNRHs_suSJ0tW6XBrUPs/exec';
+
+        const form = document.getElementById('reportForm');
+        const fileInput = document.getElementById('fileInput');
+        const fileNameDisplay = document.getElementById('fileName');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMsg = document.getElementById('successMessage');
+        const dropZone = document.getElementById('dropZone');
+        const fileError = document.getElementById('fileError');
+
+        // Update file name on selection
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files.length > 0) {
+                fileNameDisplay.textContent = this.files[0].name;
+                fileNameDisplay.classList.add('text-indigo-600', 'font-bold');
+                fileNameDisplay.classList.remove('text-slate-500');
+                
+                // Clear error styling if exists
+                dropZone.classList.remove('border-red-500', 'bg-red-50');
+                dropZone.classList.add('border-slate-300');
+                fileError.classList.add('hidden');
+            } else {
+                fileNameDisplay.textContent = "اضغط هنا أو اسحب الصورة (مطلوب)";
+                fileNameDisplay.classList.add('text-slate-500');
+                fileNameDisplay.classList.remove('text-indigo-600', 'font-bold');
+            }
+        });
+
+        // Handle Submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // VALIDATION: Check if file is selected
+            if (fileInput.files.length === 0) {
+                dropZone.classList.remove('border-slate-300');
+                dropZone.classList.add('border-red-500', 'bg-red-50');
+                fileError.classList.remove('hidden');
+                // Shake animation effect
+                dropZone.classList.add('animate-pulse');
+                setTimeout(() => dropZone.classList.remove('animate-pulse'), 500);
+                return; // Stop submission
+            }
+
+            // 1. Loading State
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div class="loader"></div> <span class="mr-2">جاري الإرسال...</span>';
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            try {
+                // 2. Prepare Data
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+                
+                // Add technical context
+                data.userAgent = navigator.userAgent;
+                data.screenSize = `${window.screen.width}x${window.screen.height}`;
+
+                // 3. Handle File (Guaranteed to exist now)
+                const file = fileInput.files[0];
+                data.fileName = file.name;
+                data.mimeType = file.type;
+                data.fileBase64 = await toBase64(file);
+
+                // 4. Send to Google Script
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+
+                // 5. Show Success
+                form.classList.add('hidden');
+                successMsg.classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert("حدث خطأ أثناء الإرسال. يرجى التأكد من اتصال الإنترنت.");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }
+        });
+
+        // Helper: Convert file to Base64
+        const toBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = error => reject(error);
+        });
+    </script>
+</body>
+</html>
